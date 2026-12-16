@@ -11,7 +11,7 @@ stalls** — takoyaki, taiyaki, kakigori, yakisoba, okonomiyaki in front; choco
 banana, ringo ame, ikayaki, shooting gallery and goldfish scooping behind.
 Someone has been swapping things between stalls: **9 counted swaps per row**
 (signs traded between stalls, prices rewritten, noren recoloured, snacks
-missing or changed, a lantern gone dark). The **SWAP BOARD** tracks every fix;
+missing or changed, a prize gone dark). The **SWAP BOARD** tracks every fix;
 finding the hero sign swap draws the swap arrows between the two signs and
 stamps both stalls in your festival album.
 
