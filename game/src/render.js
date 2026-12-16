@@ -113,22 +113,23 @@ function backGoods(c, x, y, kind, mut) {
     if (kind === 'choco') {
       if (mut.has('choco-missing') && k === 4) continue;
       line(c, [[gx, y + 80], [gx + 5, y + 52]], '#f0dcb4', 3);
-      ell(c, gx + 3, y + 50, 7, 10, mut.has('choco-pink') && k === 3 ? '#ff78be' : '#78462d');
+      ell(c, gx + 3, y + 50, 7, 10, mut.has('choco-pink') && k === 3 ? '#ff78be' : mut.has('choco-white') && k === 1 ? '#fff3d6' : '#78462d');
       ell(c, gx + 1, y + 44, 3, 4, '#a06a42');
     } else if (kind === 'ringo') {
       if (mut.has('ringo-missing') && k === 4) continue;
       line(c, [[gx, y + 80], [gx, y + 58]], '#f0dcb4', 2);
-      ell(c, gx, y + 50, 9, 9, mut.has('ringo-green') && k === 2 ? '#3cd264' : '#eb2d46');
+      ell(c, gx, y + 50, 9, 9, mut.has('ringo-green') && k === 2 ? '#3cd264' : mut.has('ringo-purple') && k === 3 ? '#8b3fd9' : '#eb2d46');
       ell(c, gx - 3, y + 46, 3, 2.4, 'rgba(255,255,255,.8)');
     } else if (kind === 'ikayaki') {
       if (mut.has('ikayaki-missing') && k === 4) continue;
       line(c, [[gx, y + 82], [gx, y + 44]], '#f0dcb4', 2);
-      poly(c, [[gx - 8, y + 64], [gx, y + 44], [gx + 8, y + 64], [gx + 4, y + 74], [gx - 4, y + 74]], '#fab496', '#c87a50');
+      poly(c, [[gx - 8, y + 64], [gx, y + 44], [gx + 8, y + 64], [gx + 4, y + 74], [gx - 4, y + 74]], mut.has('ikayaki-burnt') && k === 2 ? '#4a2c1c' : '#fab496', '#c87a50');
       line(c, [[gx - 6, y + 58], [gx + 6, y + 58]], '#c87a50', 1.6);
     } else if (kind === 'shooting') {
       const pts = mut.has('shooting-flip') ? [50, 40, 30, 20, 10] : [10, 20, 30, 40, 50];
-      ell(c, gx, y + 58, 9, 10, ['#ff78a0', '#78c8ff', '#ffd25a'][k % 3]);
-      text(c, gx, y + 58, String(pts[k]), 8, '#fff');
+      const dark = mut.has('shooting-dark') && k === 2;
+      ell(c, gx, y + 58, 9, 10, dark ? '#3a3644' : ['#ff78a0', '#78c8ff', '#ffd25a'][k % 3]);
+      if (!dark) text(c, gx, y + 58, String(pts[k]), 8, '#fff');
     } else { // goldfish bags
       ell(c, gx, y + 60, 10, 14, 'rgba(190,235,255,.55)', '#78c8eb');
       const empty = mut.has('goldfish-empty') && k === 1;
@@ -189,20 +190,14 @@ export function drawPanel(c, px, side, state) {
                  [px + fx + Math.cos(t) * 24, fy + Math.sin(t) * 24]], col, 2);
       }
   }
-  // String lanterns (two rows); diffs darken / recolour single lanterns.
+  // String lanterns (two rows), identical in both panels.
   const lanternCols = ['#ff5a5a', '#ffbe46', '#5adcc8', '#ff8cc8'];
   [78, 112].forEach((y0, r) => {
     const pts = Array.from({ length: 17 }, (_, i) => [px + 10 + i * 38, y0 + Math.sin(i * 0.9) * 7]);
     line(c, pts, '#1e1937', 2);
     for (let i = 1; i < 16; i += 2) {
       const [x, y] = pts[i];
-      let col = lanternCols[(i + r) % 4], lit = true;
-      if (side === 'right' && r === 0) {
-        if (mut.has('lantern-out') && i === 9) lit = false;
-        if (mut.has('lantern-out-2') && i === 13) lit = false;
-        if (mut.has('lantern-purple') && i === 5) col = '#b45ae0';
-      }
-      lantern(c, x, y + 15, 11, col, lit);
+      lantern(c, x, y + 15, 11, lanternCols[(i + r) % 4], true);
     }
   });
   // Back stalls: taller signs, bigger prices (Yua legibility revision).

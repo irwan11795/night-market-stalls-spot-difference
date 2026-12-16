@@ -98,9 +98,9 @@ function shotState(n) {
   state = newState();
   state.frozen = true;
   if (n === 1) {
-    state.found = new Set(['sign-swap', 'price-kakigori', 'lantern-out']);
+    state.found = new Set(['sign-swap', 'price-kakigori', 'shooting-dark']);
     state.score = 1240; state.combo = 4; state.time = 167;
-    state.stamps[0] = new Set([0, 1, 2]);
+    state.stamps[0] = new Set([0, 1, 2, 8]);
     state.lens = { x: 648 + 347, y: 351 };
   } else if (n === 2) {
     startRow(1); state.frozen = true;
